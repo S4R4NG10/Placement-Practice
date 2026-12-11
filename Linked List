@@ -1,0 +1,75 @@
+206.Reversing Linked List
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode curr=head;
+        ListNode prev=null;
+        
+    
+    while(curr!=null){
+        ListNode next=curr.next;
+        curr.next=prev;
+        prev=curr;
+        curr=next;
+    }
+    return prev;
+}}
+
+876.Middle of the Linked List (hare and tortoise)
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode s=head;
+        ListNode f=head;
+        ListNode curr=head;
+        ListNode next= curr.next;
+        while(f!=null && f.next!=null){
+            s=s.next;
+            f=f.next.next;
+        }
+        return s;
+        
+    }
+}
+
+141.Linked List Cycle
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        
+        ListNode s=head;
+        ListNode f=head;
+        
+        while(f!=null && f.next!=null){
+            if(f.next==s || f.next.next==s){
+                return true;
+            }
+            s=s.next;
+            f=f.next.next;
+        }
+return false;     
+    }
+}
+
+142. Linked List Cycle 2 
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode f=head;
+        ListNode s=head;
+
+        while(f!=null && f.next!=null){
+            
+            s=s.next;
+            f=f.next.next;
+            if(f==s ){
+                s=head;
+                while(s!=f){
+                    s=s.next;
+                    f=f.next;
+                }
+                return s;
+            }
+        }
+        return null;     
+    }
+}
