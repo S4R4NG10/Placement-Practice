@@ -1,0 +1,18 @@
+796. rotate string
+O(N^2)
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        String[] arr=new String[s.length()];
+        
+        for(int i=1;i<=s.length();i++){
+            String b=s.substring(i)+s.substring(0,i);
+            arr[i-1]=b;
+   }
+   for (String a:arr){
+    if(a.equals(goal)){
+        return true;
+    }
+   }return false;
+
+    }
+}
