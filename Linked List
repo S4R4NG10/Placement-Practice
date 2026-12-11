@@ -73,3 +73,63 @@ public class Solution {
         return null;     
     }
 }
+
+2095. Delete Middle Node
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if(head==null || head.next==null){
+            return null;
+        }
+        ListNode slow=head;
+        ListNode fast=head;
+        ListNode prev=null;
+        while(fast!=null && fast.next!=null){
+            prev=slow;
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        prev.next=slow.next;
+        return head;
+}
+    }
+
+83.Duplicate Nodes
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+
+        if(head==null){
+            return null;
+        }
+        ListNode prev=head;
+        ListNode temp=head.next;
+        while (temp!=null){
+            if(temp.val==prev.val){
+                temp=temp.next;
+                continue;
+            }
+            prev.next=temp;
+            prev=temp;
+            temp=temp.next;
+            }
+        prev.next=null;
+        return head;
+    }
+}
+
+
+160.Intersection of Linked List
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode modi=headA;
+        ListNode rahul=headB;
+        while(modi!=rahul){
+            modi=(modi==null)?modi=headB:modi.next;
+            rahul=rahul==null?rahul=headA:rahul.next;
+        }
+        return modi;
+
+    }
+}
