@@ -132,4 +132,88 @@ public class Solution {
         return modi;
 
     }
+
+19.Delete nth node from end
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode dummy = new ListNode(-1);
+        dummy.next=head;
+        ListNode ptr1=dummy;
+        ListNode ptr2=dummy;
+        if(head==null || head.next==null){
+            return null;
+        }
+
+        for(int i=0;i<n;i++){
+            ptr2=ptr2.next;
+        }
+        while(ptr2!=null && ptr2.next!=null){
+            ptr1=ptr1.next;
+            ptr2=ptr2.next;
+        }
+        ptr1.next=ptr1.next.next;
+        return dummy.next;
+    }
+}
+
+21.Merge two sorted LL
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy= new ListNode(-1);
+        ListNode curr=dummy;
+        
+        while (list1!=null && list2!=null){
+            if (list1.val<=list2.val){
+                curr.next=list1;
+                curr=curr.next;
+                list1=list1.next;
+            }
+            else {
+                curr.next=list2;
+                curr=curr.next;
+                list2=list2.next;
+            }
+        }
+        if(list1!=null){
+            curr.next=list1;
+            curr=curr.next;
+        }
+        if (list2!=null){
+            curr.next=list2;
+            curr=curr.next;
+        }
+        
+        return dummy.next;
+        
+    }
+}
+
+92.Reverse LL 2 (range)
+
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy=new ListNode(0);
+        dummy.next=head;
+        ListNode leftprev=dummy;
+        ListNode curr=head;
+
+        for (int i=0;i<left-1;i++){
+            curr=curr.next;
+            leftprev=leftprev.next;
+        }
+        ListNode sublisthead=curr;
+        ListNode prev=null;
+        for (int i=0;i<right-left+1;i++){
+            ListNode next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        leftprev.next=prev;
+        sublisthead.next=curr;
+        return dummy.next;
+   
+    }
 }
