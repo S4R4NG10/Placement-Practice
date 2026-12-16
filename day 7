@@ -1,0 +1,20 @@
+78. Subsets using backtracking recursive function calling
+
+  class Solution {
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans=new ArrayList<>();
+        subsetfunc(nums,ans,0,new ArrayList<>()); //callig function
+        return ans;
+    }
+    public static void subsetfunc(int[] nums,List<List<Integer>> ans,int index,List<Integer> sublist){
+
+        ans.add(new ArrayList<>(sublist));  //adding the sublist
+
+        for(int i=index;i<nums.length;i++){
+            sublist.add(nums[i]);  //adding current element
+            subsetfunc(nums,ans,i+1,sublist);  //calling recursive function for complete array
+            sublist.remove(sublist.size()-1);  //backtracking to check notpick and removing last data
+        }
+    }
+    
+}
